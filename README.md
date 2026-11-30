@@ -1,4 +1,4 @@
-# M53 Camera Unlocker (v1.0.0)
+# M53 Camera Unlocker
 
 Módulo para **Samsung Galaxy M53 5G (`SM-M536B`)** que desbloqueia suporte à **Camera2 API `FULL` e `RAW16`** (mantendo SELinux `Enforcing`, UniHAL e a Câmera Samsung funcionando).
 
