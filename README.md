@@ -18,6 +18,8 @@ Módulo para **Samsung Galaxy M53 5G (`SM-M536B`)** que desbloqueia suporte à *
 
 ## Instalação
 
+**Requisito:** ter o **DFRoot instalado e ativo** no aparelho antes de instalar o módulo.
+
 1. Baixe `M53-Camera-Unlocker-1.0.0.zip`.
 2. Instale pelo **KernelSU Manager** e reinicie o aparelho.
 3. Para usar as lentes auxiliares (`50` e `54`), utilize uma GCam com pacote nativo Samsung (`scan3d`, `ruler`, `hcstrike`, `com.samsung.agc.*`).
