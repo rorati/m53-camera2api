@@ -54,7 +54,7 @@ complete=0
 restart_requested=0
 rollback_on_failure() {
     if [ "$complete" -ne 1 ]; then
-        echo "Perfil v2.1.0 indisponível. Restaurando a configuração original."
+        echo "Perfil v2.1.1 indisponível. Restaurando a configuração original."
         aux_policy restore || echo "Restauração da política Samsung incompleta."
         restore_original "$restart_requested" || echo "Restauração incompleta. Confira o provedor e as montagens."
     fi
@@ -78,14 +78,14 @@ attempts=24
 while [ "$attempts" -gt 0 ]; do
     if camera_profiles_active && match_device; then
         complete=1
-        echo "M53 Camera Unlocker v2.1.0 ativo: LEVEL_3 nas 6 lentes + Remosaic 108MP/32MP + RAW10 + Longa Exposicao + ISO 6400 + Zoom 10x + Frontal 4K."
+        echo "M53 Camera Unlocker v2.1.1 ativo: LEVEL_3 nas 6 lentes + Remosaic 108MP/32MP + RAW10 (fix 16:9) + Longa Exposicao + ISO 6400 + Zoom 10x + Frontal 4K."
         attempts=15
         while [ "$attempts" -gt 0 ]; do
             aux_policy apply && exit 0
             attempts=$((attempts-1))
             [ "$attempts" -eq 0 ] || /system/bin/sleep 2
         done
-        echo "Aviso: política auxiliar não aplicada nesta inicialização; v2.1.0 mantido em todas as 6 lentes."
+        echo "Aviso: política auxiliar não aplicada nesta inicialização; v2.1.1 mantido em todas as 6 lentes."
         exit 0
     fi
     attempts=$((attempts-1))

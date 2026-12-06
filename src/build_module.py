@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Empacota o modulo KernelSU M53 Camera Unlocker 2.1.0."""
+"""Empacota o modulo KernelSU M53 Camera Unlocker 2.1.1."""
 import argparse
 from hashlib import sha256
 from pathlib import Path
@@ -38,6 +38,11 @@ PAYLOADS = (
         "eaeae3a0c12c707561e767b4c49798d2f37a3b17acf8b164f37236668a0c7dd3",
     ),
     (
+        "libmtkcam_pipelinepolicy.so",
+        "pipelinepolicy.so",
+        "66b18966a1694b15de37771c8ddec7c4defde57585a5f17d5e7549c122b4c463",
+    ),
+    (
         "aux-policy.jar",
         "aux-policy.jar",
         "1c131117638f6b17d23e30f094188bca1e3e9881aa969f875ecc2678d5ce8942",
@@ -59,12 +64,12 @@ def main() -> None:
     parser.add_argument(
         "payload_dir",
         type=Path,
-        help="Diretorio com frame-hal.so, metastore.so, hwnode.so, 3rdparty.so e aux-policy.jar",
+        help="Diretorio com frame-hal.so, metastore.so, hwnode.so, 3rdparty.so, pipelinepolicy.so e aux-policy.jar",
     )
     parser.add_argument(
         "destination",
         type=Path,
-        help="ZIP de saida (ex.: release/M53-Camera-Unlocker-2.1.0.zip)",
+        help="ZIP de saida (ex.: release/M53-Camera-Unlocker-2.1.1.zip)",
     )
     parser.add_argument("--force", action="store_true", help="Sobrescreve o ZIP se ja existir")
     args = parser.parse_args()

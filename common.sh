@@ -1,5 +1,5 @@
 provider=sec-camera-provider
-payloads='libcam.hal3a.v3.so libmtkcam_metastore.so libmtkcam_hwnode.so libmtkcam_3rdparty.mtk.so'
+payloads='libcam.hal3a.v3.so libmtkcam_metastore.so libmtkcam_hwnode.so libmtkcam_3rdparty.mtk.so libmtkcam_pipelinepolicy.so'
 
 file_sha() {
     /system/bin/sha256sum "$1" | /system/bin/cut -d ' ' -f 1
@@ -21,6 +21,7 @@ target_stock() {
         libmtkcam_metastore.so) printf '%s\n' 52913e8ba9e59449f374fa19c042bd044a1f22fbaa7dcb98a54f3766f94678f1 ;;
         libmtkcam_hwnode.so) printf '%s\n' c9c3446cbfd8afd80a56913aeb601a753723d86ecccfc26016ffe3fb50fa461f ;;
         libmtkcam_3rdparty.mtk.so) printf '%s\n' 08928f3cb54261d850f3dd814c71d2ad05d4143c379847464a6b46b9907596fe ;;
+        libmtkcam_pipelinepolicy.so) printf '%s\n' ac99be2f9660c79e359e94ec29f63caf7317ecb39a0f5402ee9d5a52d0d0ad20 ;;
     esac
 }
 
@@ -30,6 +31,7 @@ target_patch() {
         libmtkcam_metastore.so) printf '%s\n' ef17e50dd3153383462e8bc190d5d6ac98ad848606b6580e5daf364cf0992815 ;;
         libmtkcam_hwnode.so) printf '%s\n' 4db95c5ba3fca264555c9a38f25ebe52b11e954542eeaace069572c3905a0aea ;;
         libmtkcam_3rdparty.mtk.so) printf '%s\n' eaeae3a0c12c707561e767b4c49798d2f37a3b17acf8b164f37236668a0c7dd3 ;;
+        libmtkcam_pipelinepolicy.so) printf '%s\n' 66b18966a1694b15de37771c8ddec7c4defde57585a5f17d5e7549c122b4c463 ;;
     esac
 }
 
@@ -196,7 +198,11 @@ restore_original() {
         [ "$?" -ne 2 ] || restored=1
         thirdparty_mount=
     }
-    if [ -z "$frame_mount$metastore_mount$hwnode_mount$thirdparty_mount" ]; then
+    pipelinepolicy_mount=$(owned_mount_id libmtkcam_pipelinepolicy.so) || {
+        [ "$?" -ne 2 ] || restored=1
+        pipelinepolicy_mount=
+    }
+    if [ -z "$frame_mount$metastore_mount$hwnode_mount$thirdparty_mount$pipelinepolicy_mount" ]; then
         [ "$restart_requested" = 0 ] || start_provider || return 1
         [ "$restored" -eq 0 ]
         return $?
@@ -212,6 +218,7 @@ restore_original() {
             libmtkcam_metastore.so) expected_mount=$metastore_mount ;;
             libmtkcam_hwnode.so) expected_mount=$hwnode_mount ;;
             libmtkcam_3rdparty.mtk.so) expected_mount=$thirdparty_mount ;;
+            libmtkcam_pipelinepolicy.so) expected_mount=$pipelinepolicy_mount ;;
         esac
         [ -n "$expected_mount" ] || continue
         if [ "$(owned_mount_id "$library")" != "$expected_mount" ] ||

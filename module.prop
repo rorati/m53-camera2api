@@ -1,6 +1,6 @@
 id=m53-camera-unlocker
 name=M53 Camera Unlocker
-version=2.1.0
-versionCode=21
+version=2.1.1
+versionCode=22
 author=rorati
-description=Camera2 API LEVEL_3 (6 lentes fisicas) + Remosaic nativo 108MP/32MP automatico + RAW10 ZSL (0/1/50) + Longa Exposicao (10s/500ms) + ISO 6400 Ultrawide + Zoom 10x + Frontal 4K no SM-M536B.
+description=Camera2 API LEVEL_3 (6 lentes fisicas) + Remosaic nativo 108MP/32MP automatico + RAW10 ZSL (0/1/50, fix 16:9) + Longa Exposicao (10s/500ms) + ISO 6400 Ultrawide + Zoom 10x + Frontal 4K no SM-M536B.
