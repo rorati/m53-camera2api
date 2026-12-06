@@ -22,7 +22,7 @@ A module for the **Samsung Galaxy M53 5G (`SM-M536B`)** that unlocks **Camera2 A
 
 - You can use [DFRoot](https://github.com/diabl0w/DFRoot) to install and use this module.
 
-1. Download `M53-Camera-Unlocker-1.0.0.zip`.
+1. Download `M53-Camera-Unlocker-2.0.0.zip`.
 2. Install it through **KernelSU Manager** and reboot your device.
 3. To use the auxiliary lenses (`50` and `54`), use a GCam build with a native Samsung package name (`scan3d`, `ruler`, `hcstrike`, `com.samsung.agc.*`).
 

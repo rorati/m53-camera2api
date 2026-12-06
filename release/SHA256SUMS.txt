@@ -1,0 +1,5 @@
+e5492cc733e62fc9c122e95276c7ba802007bb111253af32833c436b96cfbd27  M53-Camera-Unlocker-2.0.0.zip
+71eefe64b3fd67d93d9eadf0032b65c653eca135b7e59f0630249b13ba86482b  files/libcam.hal3a.v3.so
+3fb7a2a47ddf2ed3351cc8aa5e211aa8445299ac2e145924c38fb1a6571ef3ce  files/libmtkcam_metastore.so
+4db95c5ba3fca264555c9a38f25ebe52b11e954542eeaace069572c3905a0aea  files/libmtkcam_hwnode.so
+1c131117638f6b17d23e30f094188bca1e3e9881aa969f875ecc2678d5ce8942  files/aux-policy.jar
