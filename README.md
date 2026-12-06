@@ -6,7 +6,7 @@ A module for the **Samsung Galaxy M53 5G (`SM-M536B`)** that unlocks **Camera2 A
 
 ## Features
 
-- Unlocks **Camera2 API `FULL`** on camera IDs `0`, `1`, and `2`.
+- Unlocks **Camera2 API `LEVEL_3`** on camera IDs `0`, `1`, and `2`.
 - Enables **RAW16 / DNG** capture for GCam builds using Samsung package names (`com.samsung.*`), without requiring Zygisk.
 - **Camera IDs:**
   - `0` — Main rear camera
