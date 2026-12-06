@@ -54,7 +54,7 @@ complete=0
 restart_requested=0
 rollback_on_failure() {
     if [ "$complete" -ne 1 ]; then
-        echo "Perfil LEVEL_3 indisponível. Restaurando a configuração original."
+        echo "Perfil v2.1.0 indisponível. Restaurando a configuração original."
         aux_policy restore || echo "Restauração da política Samsung incompleta."
         restore_original "$restart_requested" || echo "Restauração incompleta. Confira o provedor e as montagens."
     fi
@@ -71,6 +71,7 @@ for name in $payloads; do
         owned_mount_id "$name" >/dev/null &&
         [ "$(file_sha "$dest")" = "$(target_patch "$name")" ] || exit 1
 done
+/system/bin/setprop vendor.debug.camera.hal3.eis30 1 || true
 start_provider || exit 1
 restart_requested=0
 
@@ -78,14 +79,14 @@ attempts=24
 while [ "$attempts" -gt 0 ]; do
     if camera_profiles_active && match_device; then
         complete=1
-        echo "Camera2 LEVEL_3 (FULL + RAW + YUV_REPROCESSING) confirmado nos IDs 0, 1, 2, 50, 52 e 54. Mapa RAW no ID lógico 23."
+        echo "M53 Camera Unlocker v2.1.0 ativo: LEVEL_3 nas 6 lentes + Remosaic 108MP/32MP + RAW10 + Longa Exposicao + ISO 6400 + Zoom 10x + Frontal 4K + EIS 3.0."
         attempts=15
         while [ "$attempts" -gt 0 ]; do
             aux_policy apply && exit 0
             attempts=$((attempts-1))
             [ "$attempts" -eq 0 ] || /system/bin/sleep 2
         done
-        echo "Aviso: política auxiliar não aplicada nesta inicialização; LEVEL_3 mantido em todas as 6 lentes."
+        echo "Aviso: política auxiliar não aplicada nesta inicialização; v2.1.0 mantido em todas as 6 lentes."
         exit 0
     fi
     attempts=$((attempts-1))

@@ -11,4 +11,4 @@ verify_files install || abort "Os hashes das bibliotecas originais ou do módulo
 set_perm "$MODDIR/service.sh" 0 0 0755
 set_perm "$MODDIR/uninstall.sh" 0 0 0755
 set_perm "$MODDIR/files/aux-policy.jar" 0 0 0444
-ui_print "Compatibilidade confirmada. LEVEL_3 (FULL + RAW + YUV_REPROCESSING) nos IDs 0, 1, 2, 50, 52 e 54. Mapa RAW no ID lógico 23."
+ui_print "Compatibilidade confirmada (v2.1.0): LEVEL_3 nas 6 lentes + Remosaic 108MP/32MP + RAW10 + Longa Exposicao 10s/500ms + ISO 6400 + Zoom 10x + Frontal 4K + EIS 3.0."

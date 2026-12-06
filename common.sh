@@ -1,5 +1,5 @@
 provider=sec-camera-provider
-payloads='libcam.hal3a.v3.so libmtkcam_metastore.so libmtkcam_hwnode.so'
+payloads='libcam.hal3a.v3.so libmtkcam_metastore.so libmtkcam_hwnode.so libmtkcam_3rdparty.mtk.so'
 
 file_sha() {
     /system/bin/sha256sum "$1" | /system/bin/cut -d ' ' -f 1
@@ -20,14 +20,16 @@ target_stock() {
         libcam.hal3a.v3.so) printf '%s\n' d35bafb8c6fcf61ddb10554e91694b7cfcbc42adac6a9e88a1afe6c9843494af ;;
         libmtkcam_metastore.so) printf '%s\n' 52913e8ba9e59449f374fa19c042bd044a1f22fbaa7dcb98a54f3766f94678f1 ;;
         libmtkcam_hwnode.so) printf '%s\n' c9c3446cbfd8afd80a56913aeb601a753723d86ecccfc26016ffe3fb50fa461f ;;
+        libmtkcam_3rdparty.mtk.so) printf '%s\n' 08928f3cb54261d850f3dd814c71d2ad05d4143c379847464a6b46b9907596fe ;;
     esac
 }
 
 target_patch() {
     case "$1" in
         libcam.hal3a.v3.so) printf '%s\n' 71eefe64b3fd67d93d9eadf0032b65c653eca135b7e59f0630249b13ba86482b ;;
-        libmtkcam_metastore.so) printf '%s\n' 3fb7a2a47ddf2ed3351cc8aa5e211aa8445299ac2e145924c38fb1a6571ef3ce ;;
+        libmtkcam_metastore.so) printf '%s\n' ef17e50dd3153383462e8bc190d5d6ac98ad848606b6580e5daf364cf0992815 ;;
         libmtkcam_hwnode.so) printf '%s\n' 4db95c5ba3fca264555c9a38f25ebe52b11e954542eeaace069572c3905a0aea ;;
+        libmtkcam_3rdparty.mtk.so) printf '%s\n' eaeae3a0c12c707561e767b4c49798d2f37a3b17acf8b164f37236668a0c7dd3 ;;
     esac
 }
 
@@ -73,6 +75,7 @@ verify_files() {
             libmtkcam_metastore.so:7e3919dc1de6f0a0907903238d192973f47dafdc2845dfa0f1e5273c032f5788) ;;
             libmtkcam_metastore.so:f5b1c5c6070038136b9255e61e48409959f88c8249c0a2b879082fa2bcd3877a) ;;
             libmtkcam_metastore.so:dc159a46a9573e02ece43f1fa8be32332fb95c30cb2f1c6c537525100a755bc7) ;;
+            libmtkcam_metastore.so:3fb7a2a47ddf2ed3351cc8aa5e211aa8445299ac2e145924c38fb1a6571ef3ce) ;;
             *) [ "$current" = "$(target_patch "$name")" ] || return 1 ;;
         esac
     done
@@ -176,6 +179,7 @@ start_provider() {
 restore_original() {
     restart_requested=${1:-0}
     restored=0
+    /system/bin/setprop vendor.debug.camera.hal3.eis30 0 || true
     frame_mount=$(owned_mount_id libcam.hal3a.v3.so) || {
         [ "$?" -ne 2 ] || restored=1
         frame_mount=
@@ -188,7 +192,11 @@ restore_original() {
         [ "$?" -ne 2 ] || restored=1
         hwnode_mount=
     }
-    if [ -z "$frame_mount$metastore_mount$hwnode_mount" ]; then
+    thirdparty_mount=$(owned_mount_id libmtkcam_3rdparty.mtk.so) || {
+        [ "$?" -ne 2 ] || restored=1
+        thirdparty_mount=
+    }
+    if [ -z "$frame_mount$metastore_mount$hwnode_mount$thirdparty_mount" ]; then
         [ "$restart_requested" = 0 ] || start_provider || return 1
         [ "$restored" -eq 0 ]
         return $?
@@ -203,6 +211,7 @@ restore_original() {
             libcam.hal3a.v3.so) expected_mount=$frame_mount ;;
             libmtkcam_metastore.so) expected_mount=$metastore_mount ;;
             libmtkcam_hwnode.so) expected_mount=$hwnode_mount ;;
+            libmtkcam_3rdparty.mtk.so) expected_mount=$thirdparty_mount ;;
         esac
         [ -n "$expected_mount" ] || continue
         if [ "$(owned_mount_id "$library")" != "$expected_mount" ] ||
