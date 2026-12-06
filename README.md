@@ -1,6 +1,6 @@
 # M53 Camera Unlocker v2.1.0
 
-A KernelSU module for the **Samsung Galaxy M53 5G (`SM-M536B`)** that unlocks **Camera2 API `LEVEL_3` (`FULL + RAW + YUV_REPROCESSING`)**, **native 108 MP / 32 MP Remosaic**, **`RAW10` fast ZSL**, **Long Exposure**, **Extended ISO**, **10× Digital Zoom**, **Front 4K video**, and **EIS 3.0 Gyro** while keeping SELinux `Enforcing`, UniHAL, and the stock Samsung Camera fully functional.
+A KernelSU module for the **Samsung Galaxy M53 5G (`SM-M536B`)** that unlocks **Camera2 API `LEVEL_3` (`FULL + RAW + YUV_REPROCESSING`)**, **native 108 MP / 32 MP Remosaic**, **`RAW10` fast ZSL**, **Long Exposure**, **Extended ISO**, **10× Digital Zoom**, and **Front 4K video** while keeping SELinux `Enforcing`, UniHAL, and the stock Samsung Camera (including Portrait `ID 23`) fully functional.
 
 > **Warning:** This module was **tested exclusively on KernelSU** (`SM-M536B`, CSC `ZTO`, firmware `M536BXXSFGZE2`, Android 16 / One UI 8). **Use at your own risk.**
 
@@ -13,7 +13,6 @@ A KernelSU module for the **Samsung Galaxy M53 5G (`SM-M536B`)** that unlocks **
 - **Fast `RAW10` (`0x25`) ZSL:** enabled on `id=0` (`4000×3000`), `id=1` (`3264×2448`), and `id=50` (`3264×2448`).
 - **Digital Zoom `10×`:** `zoomRatioRange = [1.0, 10.0]` and `maxDigitalZoom = 10.0` on all lenses.
 - **Front `4K @ 30fps` video (`3840×2160`):** exposed on `id=1` (`IMX616`).
-- **EIS 3.0 Gyro (`0x160`):** enabled on rear `id=0` (`vendor.debug.camera.hal3.eis30=1`).
 
 ## Installation
 

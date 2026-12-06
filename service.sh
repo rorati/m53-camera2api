@@ -71,7 +71,6 @@ for name in $payloads; do
         owned_mount_id "$name" >/dev/null &&
         [ "$(file_sha "$dest")" = "$(target_patch "$name")" ] || exit 1
 done
-/system/bin/setprop vendor.debug.camera.hal3.eis30 1 || true
 start_provider || exit 1
 restart_requested=0
 
@@ -79,7 +78,7 @@ attempts=24
 while [ "$attempts" -gt 0 ]; do
     if camera_profiles_active && match_device; then
         complete=1
-        echo "M53 Camera Unlocker v2.1.0 ativo: LEVEL_3 nas 6 lentes + Remosaic 108MP/32MP + RAW10 + Longa Exposicao + ISO 6400 + Zoom 10x + Frontal 4K + EIS 3.0."
+        echo "M53 Camera Unlocker v2.1.0 ativo: LEVEL_3 nas 6 lentes + Remosaic 108MP/32MP + RAW10 + Longa Exposicao + ISO 6400 + Zoom 10x + Frontal 4K."
         attempts=15
         while [ "$attempts" -gt 0 ]; do
             aux_policy apply && exit 0
