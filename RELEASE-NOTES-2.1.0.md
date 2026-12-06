@@ -15,7 +15,6 @@
   - Ultrawide `id=50` (`3264×2448`): `9.8 fps` (`-37.5%` buffer).
 - **Digital Zoom `10×`:** `zoomRatioRange = [1.0, 10.0]` and `maxDigitalZoom = 10.0` across all lenses.
 - **Front `4K @ 30fps` video (`3840×2160`):** exposed on `id=1` (`IMX616`, verified via hardware H.264 encoder at `30.01 fps`).
-- **Samsung Portrait (`ID 23`) stability fix:** global debug property `vendor.debug.camera.hal3.eis30=1` is intentionally not enabled at boot because it triggers a `SIGSEGV` in `P2::StreamingProcessor::prepareEISVar` on Dual Bokeh Portrait (`ID 23`).
 - **All v2.0.0 capabilities preserved:** genuine `LEVEL_3` (`FULL + RAW + YUV_REPROCESSING`) on all 6 physical lenses (`0, 1, 2, 50, 52, 54`), logical Portrait (`23`) RAW map, `SELinux Enforcing`, and `UniHAL`.
 - **Hardware validation (`SM-M536B`, `ZTO`, `M536BXXSFGZE2`):** full Camera2 feature matrix + Samsung Camera Portrait (`ID 23`) regression validated with zero crashes and zero tombstones.
 
